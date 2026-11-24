@@ -1,17 +1,12 @@
-import { Button } from "@/components/ui/button";
-import { useCountStore } from "@/store/count";
+import Controller from "@/components/counter/controller";
+import Viewer from "@/components/counter/viewer";
 
 export default function CouterPage() {
-  const { count, increase, decrease } = useCountStore();
-
   return (
     <div>
       <h1 className="text-2xl font-bold">counter</h1>
-      <div>{count}</div>
-      <div>
-        <Button onClick={increase}>+</Button>
-        <Button onClick={decrease}>-</Button>
-      </div>
+      <Viewer />
+      <Controller />
     </div>
   );
 }
