@@ -1,8 +1,9 @@
 import { Button } from "@/components/ui/button";
-import { useCountStore } from "@/store/count";
+import { useDecreaseCount, useIncreaseCount } from "@/store/count";
 
 export default function Controller() {
-  const { increase, decrease } = useCountStore((store) => store.actions);
+  const increase = useIncreaseCount();
+  const decrease = useDecreaseCount();
 
   return (
     <div>
