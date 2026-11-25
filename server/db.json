@@ -1,0 +1,19 @@
+{
+  "todos": [
+    {
+      "id": 1,
+      "content": "to do 1",
+      "isDone": true
+    },
+    {
+      "id": 2,
+      "content": "to do 2",
+      "isDone": true
+    },
+    {
+      "id": 3,
+      "content": "to do 3",
+      "isDone": false
+    }
+  ]
+}
