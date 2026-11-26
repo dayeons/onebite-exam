@@ -1,4 +1,4 @@
-import { useTodoDataById } from "@/hooks/quries/use-todo-data-by-id";
+import { useTodoDataById } from "@/hooks/queries/use-todo-data-by-id";
 import { useParams } from "react-router";
 
 export default function TodoDetailPage() {
