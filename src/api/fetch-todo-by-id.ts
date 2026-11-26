@@ -1,7 +1,7 @@
 import { API_URL } from "@/lib/constants";
 import type { Todo } from "@/types";
 
-export async function fetchTodoByID(id: number) {
+export async function fetchTodoByID(id: string) {
   const response = await fetch(`${API_URL}/todos/${id}`);
   if (!response.ok) throw new Error("fetch failed!");
 
