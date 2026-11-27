@@ -6,39 +6,9 @@
       "isDone": true
     },
     {
-      "id": "2",
-      "content": "to do 2",
-      "isDone": true
-    },
-    {
-      "id": "3",
-      "content": "to do 3",
-      "isDone": false
-    },
-    {
       "content": "hi",
       "isDone": false,
-      "id": "6W1IOVsbPQw"
-    },
-    {
-      "content": "bye",
-      "isDone": false,
-      "id": "v6iBrzA_1W8"
-    },
-    {
-      "content": "ㅋ",
-      "isDone": false,
-      "id": "JkWSlitvMZQ"
-    },
-    {
-      "content": "새로운 할일",
-      "isDone": false,
-      "id": "UPoY6OTF-V0"
-    },
-    {
-      "content": "물 마시기",
-      "isDone": false,
-      "id": "ZjJXnrGzzXY"
+      "id": "-f9mbOsfqTw"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
