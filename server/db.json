@@ -29,6 +29,16 @@
       "content": "ㅋ",
       "isDone": false,
       "id": "JkWSlitvMZQ"
+    },
+    {
+      "content": "새로운 할일",
+      "isDone": false,
+      "id": "UPoY6OTF-V0"
+    },
+    {
+      "content": "물 마시기",
+      "isDone": false,
+      "id": "ZjJXnrGzzXY"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
