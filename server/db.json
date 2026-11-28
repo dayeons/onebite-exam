@@ -3,11 +3,11 @@
     {
       "id": "1",
       "content": "to do 1",
-      "isDone": true
+      "isDone": false
     },
     {
       "content": "hi",
-      "isDone": false,
+      "isDone": true,
       "id": "-f9mbOsfqTw"
     }
   ],
