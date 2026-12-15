@@ -9,12 +9,13 @@ export function useUpdateTodoMutation() {
   return useMutation({
     mutationFn: updateTodo,
     onMutate: async (updatedTodo) => {
-      // 업데이트 전에 조회 요청을 취소
+      // 업데이트 전에 조회 요청을 취소 (비동기 메서드)
       await queryClient.cancelQueries({
         queryKey: QUERY_KEYS.todo.list,
       });
 
-      const prevTodos = queryClient.getQueryData<Todo[]>(QUERY_KEYS.todo.list); // todoList 캐시 데이터
+      const prevTodos = queryClient.getQueryData<Todo[]>(QUERY_KEYS.todo.list); // 원본데이터, todoList 캐시 데이터
+
       queryClient.setQueryData<Todo[]>(QUERY_KEYS.todo.list, (prevTodos) => {
         if (!prevTodos) return [];
         return prevTodos.map((prevTodo) =>
@@ -38,7 +39,7 @@ export function useUpdateTodoMutation() {
       }
     },
     onSettled: () => {
-      // 캐시데이터 무효화
+      // 캐시데이터 무효화함으로써 리패칭 되도록 해서 데이터 무결성 검증
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.todo.list,
       });

@@ -5,6 +5,7 @@ import { BrowserRouter } from "react-router";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
+// 서버 상태 store
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {

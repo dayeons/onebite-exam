@@ -9,10 +9,10 @@ export function useDeleteTodoMuntation() {
   return useMutation({
     mutationFn: deleteTodo,
 
-    onSuccess: (deleteTodo) => {
+    onSuccess: (deletedTodo) => {
       queryClient.setQueryData<Todo[]>(QUERY_KEYS.todo.list, (prevTodos) => {
         if (!prevTodos) return [];
-        return prevTodos.filter((prevTodo) => prevTodo.id !== deleteTodo.id);
+        return prevTodos.filter((prevTodo) => prevTodo.id !== deletedTodo.id);
       });
     },
   });

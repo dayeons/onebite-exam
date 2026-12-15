@@ -3,7 +3,7 @@ import type { Todo } from "@/types";
 
 export async function updateTodo(todo: Partial<Todo> & { id: string }) {
   const response = await fetch(`${API_URL}/todos/${todo.id}`, {
-    method: "PATCH", // 데이터 수정
+    method: "PATCH",
     body: JSON.stringify(todo),
   });
   if (!response.ok) throw new Error("update todo failed");

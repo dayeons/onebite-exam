@@ -14,6 +14,7 @@ export function useTodosData() {
         queryClient.setQueryData<Todo>(QUERY_KEYS.todo.detail(todo.id), todo),
       );
 
+      // todo.id 값만을 따로 모아둔 배열이 캐시 데이터
       return todos.map((todo) => todo.id);
     },
 
