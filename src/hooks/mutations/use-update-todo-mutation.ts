@@ -9,40 +9,38 @@ export function useUpdateTodoMutation() {
   return useMutation({
     mutationFn: updateTodo,
     onMutate: async (updatedTodo) => {
-      // 업데이트 전에 조회 요청을 취소 (비동기 메서드)
+      //4 업데이트가 과거 캐시 데이터 버전으로 덮어지는 걸 방지
       await queryClient.cancelQueries({
-        queryKey: QUERY_KEYS.todo.list,
+        queryKey: QUERY_KEYS.todo.detail(updatedTodo.id),
       });
-
-      const prevTodos = queryClient.getQueryData<Todo[]>(QUERY_KEYS.todo.list); // 원본데이터, todoList 캐시 데이터
-
-      queryClient.setQueryData<Todo[]>(QUERY_KEYS.todo.list, (prevTodos) => {
-        if (!prevTodos) return [];
-        return prevTodos.map((prevTodo) =>
-          prevTodo.id === updatedTodo.id
-            ? { ...prevTodo, ...updatedTodo }
-            : prevTodo,
-        );
-      });
-
+      //2 캐시데이터 원본
+      const prevTodo = queryClient.getQueryData<Todo>(
+        QUERY_KEYS.todo.detail(updatedTodo.id),
+      );
+      //1
+      queryClient.setQueryData<Todo>(
+        QUERY_KEYS.todo.detail(updatedTodo.id),
+        (prevTodo) => {
+          if (!prevTodo) return;
+          return {
+            ...prevTodo,
+            ...updatedTodo,
+          };
+        },
+      );
+      //3 객체 내보내기
       return {
-        prevTodos,
+        prevTodo,
       };
     },
     onError: (error, variable, context) => {
       // 원상복구 기능
-      if (context && context.prevTodos) {
-        queryClient.setQueryData<Todo[]>(
-          QUERY_KEYS.todo.list,
-          context.prevTodos,
+      if (context && context.prevTodo) {
+        queryClient.setQueryData<Todo>(
+          QUERY_KEYS.todo.detail(context.prevTodo.id),
+          context.prevTodo,
         );
       }
-    },
-    onSettled: () => {
-      // 캐시데이터 무효화함으로써 리패칭 되도록 해서 데이터 무결성 검증
-      queryClient.invalidateQueries({
-        queryKey: QUERY_KEYS.todo.list,
-      });
     },
   });
 }

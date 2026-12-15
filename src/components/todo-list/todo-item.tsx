@@ -1,10 +1,15 @@
 import { Button } from "@/components/ui/button";
-import type { Todo } from "@/types";
 import { Link } from "react-router";
 import { useUpdateTodoMutation } from "@/hooks/mutations/use-update-todo-mutation";
 import { useDeleteTodoMuntation } from "@/hooks/mutations/use-delete-todo-mutation";
+import { useTodoDataById } from "@/hooks/queries/use-todo-data-by-id";
 
-export default function TodoItem({ id, content, isDone }: Todo) {
+export default function TodoItem({ id }: { id: string }) {
+  // ToDo IDs 아이템의 id 값만 포함
+  const { data: todo } = useTodoDataById(id, "LIST");
+  if (!todo) throw new Error("Todo data Defined");
+  const { content, isDone } = todo;
+
   const { mutate: deleteTodo, isPending: isDeleteTodoPending } =
     useDeleteTodoMuntation();
   const { mutate: updateTodo } = useUpdateTodoMutation();
